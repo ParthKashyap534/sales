@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS-QUANT // Neural Trading Floor</title>
+    <link rel="stylesheet" href="./css/terminal.css">
+</head>
+<body>
+    <div class="matrix-glow"></div>
+
+    <div class="terminal-shell">
+        <!-- TOP HUD -->
+        <header class="hud-bar">
+            <div class="brand">
+                <span class="pulse-diamond">◆</span>
+                <h1>NEXUS-QUANT <span>// AI TRADING DESK</span></h1>
+            </div>
+            
+            <div class="hud-stats">
+                <div class="stat-box">
+                    <label>PORTFOLIO EQUITY</label>
+                    <div id="stat-equity" class="val gold">$50,000.00</div>
+                </div>
+                <div class="stat-box">
+                    <label>ACTIVE POSITIONS</label>
+                    <div id="stat-pos" class="val">0.00 UNITS</div>
+                </div>
+                <div class="stat-box">
+                    <label>TOTAL PNL</label>
+                    <div id="stat-pnl" class="val green">+$0.00</div>
+                </div>
+                <div class="stat-box">
+                    <label>MARKET PRICE</label>
+                    <div id="stat-price" class="val cyan">$1,500.00</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN FLOOR WORKSPACE -->
+        <main class="trading-grid">
+            
+            <!-- LEFT: CHART & INTELLIGENCE RADAR -->
+            <section class="panel chart-panel">
+                <div class="panel-head">
+                    <h2>REAL-TIME ASSET TIMEFRAME (10-TICK CANDLES)</h2>
+                    <div class="indicator-pill" id="ai-pill">CALIBRATING AI...</div>
+                </div>
+                
+                <div class="canvas-wrap">
+                    <canvas id="candleChart"></canvas>
+                </div>
+
+                <div class="ai-metrics-dock">
+                    <div class="ai-prob-bar">
+                        <div class="bar-seg sell" id="prob-sell" style="width: 33%">SELL 33%</div>
+                        <div class="bar-seg hold" id="prob-hold" style="width: 33%">HOLD 33%</div>
+                        <div class="bar-seg buy" id="prob-buy" style="width: 34%">BUY 34%</div>
+                    </div>
+                    <div class="ai-summary" id="ai-summary-text">AI EVALUATION: SCANNING DEPTH...</div>
+                </div>
+            </section>
+
+            <!-- RIGHT: ORDER BOOK & CONTROL DOCK -->
+            <aside class="panel side-panel">
+                
+                <!-- ORDER BOOK -->
+                <div class="orderbook-wrap">
+                    <div class="panel-head">
+                        <h2>LIVE ORDER BOOK DEPTH</h2>
+                        <span id="spread-disp" class="spread">SPREAD $0.00</span>
+                    </div>
+                    
+                    <div class="depth-ladder">
+                        <div class="depth-header">
+                            <span>PRICE</span><span>SIZE</span><span>TOTAL</span>
+                        </div>
+                        <div id="asks-container" class="ladder-side asks"></div>
+                        <div class="market-spread-bar" id="mid-price-bar">$1,500.00</div>
+                        <div id="bids-container" class="ladder-side bids"></div>
+                    </div>
+                </div>
+
+                <!-- TRADER EXECUTION & EVENT INJECTION -->
+                <div class="trade-controls">
+                    <div class="action-row">
+                        <button class="btn btn-buy" onclick="sendOrder('BUY', 1.0)">BUY 1.0</button>
+                        <button class="btn btn-sell" onclick="sendOrder('SELL', 1.0)">SELL 1.0</button>
+                    </div>
+
+                    <div class="panel-head sub-head">
+                        <h2>CHAOS INJECTION ENGINE</h2>
+                    </div>
+                    <div class="chaos-row">
+                        <button class="btn btn-chaos red" onclick="triggerMarketEvent('whale_dump')">WHALE DUMP (-15%)</button>
+                        <button class="btn btn-chaos green" onclick="triggerMarketEvent('short_squeeze')">SHORT SQUEEZE (+20%)</button>
+                        <button class="btn btn-chaos yellow" onclick="triggerMarketEvent('liquidity_shock')">LIQUIDITY SHOCK</button>
+                    </div>
+                </div>
+
+            </aside>
+        </main>
+
+        <!-- FOOTER TERMINAL LOGS -->
+        <footer class="panel log-dock">
+            <div id="console-logs"></div>
+        </footer>
+    </div>
+
+    <script src="./js/chart_engine.js"></script>
+    <script src="./js/orderbook.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
